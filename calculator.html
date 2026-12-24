@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handyman Hourly Rate &amp; Job Quote Calculator — Free | SoloWrench</title>
+<meta name="description" content="Free handyman hourly rate and job quote calculator for solo trades: enter hours, your rate, materials, markup, overhead and profit to build a printable job quote. No sign-up, nothing uploaded.">
+<link rel="canonical" href="https://h44f8z5p5h-coder.github.io/solowrench-site/calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Handyman Hourly Rate &amp; Job Quote Calculator — Free">
+<meta property="og:description" content="Work out labor, materials markup, overhead and profit, then print a clean quote for the customer. Free, no sign-up, runs entirely in your browser.">
+<meta property="og:url" content="https://h44f8z5p5h-coder.github.io/solowrench-site/calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Handyman Hourly Rate &amp; Job Quote Calculator — Free">
+<meta name="twitter:description" content="Labor + materials markup + overhead + profit = a printable job quote. Free for solo handymen and one-person trades.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Handyman Hourly Rate & Job Quote Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free job quote calculator for solo handymen: labor, materials markup, overhead and profit with a printable quote."}
+</script>
+<style>
+:root{--ink:#20242a;--navy:#16324f;--accent:#b3540a;--line:#d9dee6;--bg:#f6f7f9;--card:#fff;--muted:#5b6572}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+main{max-width:880px;margin:0 auto;padding:28px 18px 48px}
+h1{color:var(--navy);font-size:1.9rem;line-height:1.25;margin:.2em 0 .4em}
+h2{color:var(--navy);margin-top:1.8em}
+.lede{font-size:1.05rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}h1{font-size:1.55rem}}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:4px}
+.hint{font-weight:400;color:var(--muted);font-size:.82rem}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font-size:1rem;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.full{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+td{padding:8px 4px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{border-bottom:none;border-top:2px solid var(--navy);font-size:1.25rem;font-weight:700;color:var(--navy);padding-top:12px}
+.formula{background:#eef3f8;border-radius:10px;padding:12px 16px;font-size:.95rem}
+button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:1rem;font-weight:700;cursor:pointer;width:100%}
+button:active{opacity:.85}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.95rem}
+a{color:var(--accent)}
+#quote{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;margin:18px 0}
+#quote h2{margin-top:0}
+#quote .meta{color:var(--muted)}
+#quote .notes{white-space:pre-wrap}
+@media print{
+  body{background:#fff}
+  main>*{display:none!important}
+  main>#quote{display:block!important;border:none;border-radius:0;margin:0;padding:0}
+  main{padding:0;max-width:none}
+}
+</style>
+</head>
+<body>
+<main>
+<p><a href="index.html">← SoloWrench</a></p>
+<h1>Handyman Hourly Rate &amp; Job Quote Calculator</h1>
+<p class="lede">A free job quote calculator for solo handymen and one-person trades. Enter your hours, your hourly rate, materials, markup, overhead and profit — get a total you can defend, plus a clean quote you can print or save as a PDF for the customer. No sign-up, no tracking: everything is calculated in your browser and nothing is uploaded.</p>
+
+<section class="card" aria-label="Quote calculator">
+<div class="grid">
+<div class="full"><label for="jobTitle">Job title <span class="hint">(optional, prints on the quote)</span></label>
+<input id="jobTitle" type="text" placeholder="e.g. Replace kitchen faucet and supply lines" autocomplete="off"></div>
+<div><label for="customer">Customer name <span class="hint">(optional)</span></label>
+<input id="customer" type="text" placeholder="Customer name" autocomplete="off"></div>
+<div><label for="quoteDate">Quote date</label>
+<input id="quoteDate" type="date"></div>
+<div><label for="hours">Labor hours</label>
+<input id="hours" type="number" min="0" step="0.25" inputmode="decimal" placeholder="0"></div>
+<div><label for="rate">Your hourly rate ($/hour)</label>
+<input id="rate" type="number" min="0" step="1" inputmode="decimal" placeholder="Your rate"></div>
+<div><label for="materialsCost">Materials cost to you ($)</label>
+<input id="materialsCost" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+<div><label for="materialsMarkup">Materials markup (%)</label>
+<input id="materialsMarkup" type="number" min="0" step="1" inputmode="decimal" placeholder="0"></div>
+<div><label for="overheadMode">Overhead</label>
+<select id="overheadMode">
+<option value="percent">As a % of labor + materials charge</option>
+<option value="fixed">As a fixed amount ($)</option>
+</select></div>
+<div><label for="overheadValue" id="overheadLabel">Overhead (%)</label>
+<input id="overheadValue" type="number" min="0" step="1" inputmode="decimal" placeholder="0"></div>
+<div><label for="profitMarkup">Profit markup on cost (%)</label>
+<input id="profitMarkup" type="number" min="0" step="1" inputmode="decimal" placeholder="0"></div>
+<div class="full"><label for="notes">Notes for the quote <span class="hint">(optional — scope, exclusions, how long the price holds)</span></label>
+<textarea id="notes" rows="3" placeholder="e.g. Price includes removal of the old fixture. Does not include drywall repair. Quote valid for 30 days."></textarea></div>
+</div>
+
+<table aria-label="Quote breakdown">
+<tr><td>Labor</td><td id="outLabor">$0.00</td></tr>
+<tr><td>Materials charge <span class="hint">(your cost + markup)</span></td><td id="outMaterials">$0.00</td></tr>
+<tr><td>Overhead</td><td id="outOverhead">$0.00</td></tr>
+<tr><td>Profit</td><td id="outProfit">$0.00</td></tr>
+<tr class="total"><td>Total quote</td><td id="outTotal">$0.00</td></tr>
+</table>
+<p class="formula"><strong>How this calculator adds up:</strong> Labor = hours × hourly rate. Materials charge = materials cost × (1 + markup %). Overhead is either the % you enter applied to (labor + materials charge), or the fixed amount you enter. <strong>Profit is a markup on cost</strong>: profit = (labor + materials charge + overhead) × profit %. That is <em>not</em> the same as a gross margin on the final price — a 20% gross margin on the selling price equals a 25% markup on cost (markup = margin ÷ (1 − margin)). Sales tax is not included; add it separately if your state requires it.</p>
+<button type="button" id="printBtn">Print / save quote as PDF</button>
+</section>
+
+<section id="quote" aria-label="Printable quote">
+<h2 id="qTitle">Job quote</h2>
+<p class="meta"><span id="qCustomer"></span><span id="qDate"></span></p>
+<table>
+<tr><td id="qLaborLabel">Labor</td><td id="qLabor">$0.00</td></tr>
+<tr><td>Materials</td><td id="qMaterials">$0.00</td></tr>
+<tr><td>Overhead &amp; profit</td><td id="qOverheadProfit">$0.00</td></tr>
+<tr class="total"><td>Total</td><td id="qTotal">$0.00</td></tr>
+</table>
+<p class="notes" id="qNotes"></p>
+</section>
+
+<h2>How to work out your hourly rate</h2>
+<p>Your hourly rate has to cover more than the hours you are holding a tool. A workable way to set it: add up what you need to pay yourself for the year, plus your yearly business costs (insurance, vehicle, fuel, tools, phone, licenses, software, taxes you set aside), then divide by the hours you can realistically <em>bill</em> in a year — not every working hour. Quoting, driving, buying materials, paperwork and gaps between jobs are working hours nobody pays for directly, so billable hours are always fewer than total hours. If you divide by total hours instead, the rate comes out too low and every job quietly loses money. There is no single right rate: it depends on your costs, your area and the work you do, which is why this calculator asks for your rate instead of guessing one for you.</p>
+
+<h2>What overhead actually includes</h2>
+<p>Overhead is every cost of being in business that is not tied to one specific job: liability insurance, vehicle payment and fuel, tool replacement, phone, licenses and permits, accounting, marketing, and the unpaid time spent quoting and chasing payment. If overhead is not in the quote, it comes out of your labor pay. Two ways to charge it: as a percentage added to each job (simple, scales with job size), or as a fixed amount per job (better when every call-out carries similar fixed costs, like a long drive). This calculator supports both — pick whichever matches how your costs behave, and be consistent from job to job.</p>
+
+<h2>Why mark up materials</h2>
+<p>Materials markup is not padding. You spend time selecting, ordering, picking up and returning parts; you front the money before the customer pays; and if a part you supplied fails, you are the one who goes back. A markup covers that time, cash-flow and warranty risk. Track your cost and your charge as two separate numbers: the customer sees the charge on the quote, your cost stays your business. If the customer supplies their own materials, say in the notes that you do not warranty parts you did not supply.</p>
+
+<h2>What a good quote includes</h2>
+<ul>
+<li><strong>Scope in plain words</strong> — what you will do, and just as importantly what is not included.</li>
+<li><strong>A total price</strong>, with labor and materials shown separately if the customer wants the breakdown.</li>
+<li><strong>How long the price holds</strong> — material prices move, so put a validity period in the notes.</li>
+<li><strong>Payment terms</strong> — deposit up front for larger jobs, balance on completion, and how you accept payment.</li>
+<li><strong>The date and the customer's name</strong>, so the quote can be matched to the job later.</li>
+</ul>
+<p>Fill in the job title, customer and notes above and the printable quote on this page covers all of that. Print it, or save it as a PDF from the print dialog and text or email it.</p>
+
+<h2>FAQ</h2>
+<h3>Should I charge by the hour or quote a flat price?</h3>
+<p>Hourly suits open-ended work where the scope is unknown until you open the wall. A flat quote suits defined jobs, and most customers prefer knowing the total up front. Either way, build the number the same way — hours × rate, plus materials, overhead and profit — then present it as a flat total if the job is well defined.</p>
+<h3>Is profit markup the same as profit margin?</h3>
+<p>No. This calculator uses markup on cost: profit is a percentage of your costs added on top. Margin is profit as a percentage of the final selling price, so the same dollar profit is a smaller margin percentage than markup percentage. To hit a 20% margin on the final price, enter a 25% markup here.</p>
+<h3>What if the job takes longer than I estimated?</h3>
+<p>That risk is why the notes matter. State what the price covers and that hidden conditions — rot, bad wiring, previous bad repairs — are quoted separately before extra work starts. For genuinely uncertain work, quote a range or charge hourly with a not-to-exceed figure.</p>
+<h3>Do I need to add sales tax?</h3>
+<p>It depends on your state and on whether you are selling materials, labor, or both. This calculator does not add tax. If you must collect it, add it on top of the total and show it as its own line so the customer can see it is tax, not your price going up.</p>
+<h3>Is my data sent anywhere?</h3>
+<p>No. The calculator runs entirely in your browser. Nothing you type is uploaded, stored or tracked, and closing the page clears it.</p>
+
+<footer>
+<p><strong>SoloWrench</strong> — a work order log app for one-person trades: jobs, clients, schedule, before/after photos, materials and labor costing, quotes and invoice records, with no account and no per-seat fees. <strong>Coming soon to the App Store.</strong></p>
+<p><a href="index.html">SoloWrench support</a> · <a href="privacy.html">Privacy policy</a></p>
+</footer>
+</main>
+
+<script>
+"use strict";
+function nonNeg(v){var n=parseFloat(v);return (isFinite(n)&&n>0)?n:0;}
+function calculateQuote(input){
+  var hours=nonNeg(input.hours);
+  var rate=nonNeg(input.rate);
+  var materialsCost=nonNeg(input.materialsCost);
+  var materialsMarkupPct=nonNeg(input.materialsMarkupPct);
+  var overheadValue=nonNeg(input.overheadValue);
+  var profitMarkupPct=nonNeg(input.profitMarkupPct);
+  var labor=hours*rate;
+  var materialsCharge=materialsCost*(1+materialsMarkupPct/100);
+  var overhead=(input.overheadMode==="fixed")?overheadValue:(labor+materialsCharge)*overheadValue/100;
+  var costBase=labor+materialsCharge+overhead;
+  var profit=costBase*profitMarkupPct/100;
+  var total=costBase+profit;
+  return {labor:labor,materialsCharge:materialsCharge,overhead:overhead,costBase:costBase,profit:profit,total:total};
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={calculateQuote:calculateQuote};}
+if(typeof document!=="undefined"){
+  var ids=["jobTitle","customer","quoteDate","hours","rate","materialsCost","materialsMarkup","overheadMode","overheadValue","profitMarkup","notes"];
+  var el={};ids.forEach(function(id){el[id]=document.getElementById(id);});
+  function money(n){return "$"+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+  function render(){
+    var r=calculateQuote({hours:el.hours.value,rate:el.rate.value,materialsCost:el.materialsCost.value,materialsMarkupPct:el.materialsMarkup.value,overheadMode:el.overheadMode.value,overheadValue:el.overheadValue.value,profitMarkupPct:el.profitMarkup.value});
+    document.getElementById("overheadLabel").textContent=(el.overheadMode.value==="fixed")?"Overhead (fixed $)":"Overhead (%)";
+    document.getElementById("outLabor").textContent=money(r.labor);
+    document.getElementById("outMaterials").textContent=money(r.materialsCharge);
+    document.getElementById("outOverhead").textContent=money(r.overhead);
+    document.getElementById("outProfit").textContent=money(r.profit);
+    document.getElementById("outTotal").textContent=money(r.total);
+    document.getElementById("qTitle").textContent=el.jobTitle.value.trim()||"Job quote";
+    var cust=el.customer.value.trim();
+    document.getElementById("qCustomer").textContent=cust?("Prepared for: "+cust+"  ·  "):"";
+    var d=el.quoteDate.value?new Date(el.quoteDate.value+"T00:00:00"):new Date();
+    document.getElementById("qDate").textContent="Date: "+d.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+    var h=nonNeg(el.hours.value),rate=nonNeg(el.rate.value);
+    document.getElementById("qLaborLabel").textContent=(h>0&&rate>0)?("Labor ("+h+" hrs × "+money(rate)+"/hr)"):"Labor";
+    document.getElementById("qLabor").textContent=money(r.labor);
+    document.getElementById("qMaterials").textContent=money(r.materialsCharge);
+    document.getElementById("qOverheadProfit").textContent=money(r.overhead+r.profit);
+    document.getElementById("qTotal").textContent=money(r.total);
+    document.getElementById("qNotes").textContent=el.notes.value.trim();
+  }
+  ids.forEach(function(id){el[id].addEventListener("input",render);el[id].addEventListener("change",render);});
+  el.quoteDate.value=new Date().toISOString().slice(0,10);
+  document.getElementById("printBtn").addEventListener("click",function(){window.print();});
+  render();
+}
+</script>
+</body>
+</html>
